@@ -1,0 +1,2122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phương Án Thiết Kế Landing Page KOMPA — Học Bổng A30 &amp; Hệ Chương Trình Đào Tạo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #0B1F44;
+      --navy-900: #143B7C;
+      --navy-800: #1D4D9F;
+      --navy-100: #EBF2FC;
+      --navy-50: #F4F7FC;
+      --red-700: #A50D26;
+      --red-600: #C8102E;
+      --red-100: #FDECEF;
+      --gold-600: #D97706;
+      --gold-100: #FEF3C7;
+      --emerald-700: #047857;
+      --emerald-100: #ECFDF5;
+      --slate-900: #0F172A;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748B;
+      --slate-200: #E2E8F0;
+      --slate-100: #F1F5F9;
+      --slate-50: #F8FAFC;
+      --white: #FFFFFF;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-900);
+      line-height: 1.6;
+      font-size: 15px;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Sticky Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--slate-200);
+    }
+
+    .top-nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-mark {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-k {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-k::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 7px;
+      height: 7px;
+      border-top: 2.5px solid var(--gold-600);
+      border-right: 2.5px solid var(--gold-600);
+    }
+
+    .brand-text-main {
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--navy-950);
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+    }
+
+    .brand-text-sub {
+      font-size: 11px;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .nav-links::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-600);
+      padding: 7px 12px;
+      border-radius: 8px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--navy-50);
+      color: var(--navy-900);
+    }
+
+    .btn-print {
+      background: var(--navy-900);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      transition: background 0.15s ease;
+    }
+
+    .btn-print:hover {
+      background: var(--navy-950);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 72px;
+    }
+
+    /* Document Header Hero */
+    .doc-hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 68%, #1E4E9C 100%);
+      color: var(--white);
+      border-radius: var(--radius-xl);
+      padding: 36px 36px 32px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .doc-hero::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(200, 16, 46, 0.18);
+      pointer-events: none;
+    }
+
+    .doc-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #FCD34D;
+      margin-bottom: 10px;
+    }
+
+    .doc-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: -0.4px;
+      margin-bottom: 12px;
+      max-width: 820px;
+    }
+
+    .doc-subtitle {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 780px;
+      margin-bottom: 24px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .summary-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .summary-label {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 500;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .summary-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.35;
+    }
+
+    /* Section Wrappers */
+    .block-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .block-head {
+      margin-bottom: 20px;
+    }
+
+    .block-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--red-600);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 4px;
+    }
+
+    .block-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy-950);
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .block-desc {
+      font-size: 14.5px;
+      color: var(--slate-600);
+    }
+
+    /* Palette & Orientation Grid */
+    .orient-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+    }
+
+    .info-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-950);
+      margin-bottom: 12px;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .clean-list li {
+      font-size: 14px;
+      color: var(--slate-700);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .clean-list li::before {
+      content: "•";
+      position: absolute;
+      left: 5px;
+      top: 0;
+      color: var(--red-600);
+      font-weight: 800;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .swatch-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .swatch-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      border: 1px solid rgba(15, 23, 42, 0.12);
+    }
+
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--slate-900);
+      line-height: 1.2;
+    }
+
+    .swatch-role {
+      font-size: 11.5px;
+      color: var(--slate-500);
+    }
+
+    /* 3-Stage Funnel Flow */
+    .funnel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .funnel-stage {
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      border: 1px solid var(--slate-200);
+      position: relative;
+    }
+
+    .funnel-stage.stage-1 {
+      background: var(--red-100);
+      border-color: #F8C6CE;
+    }
+
+    .funnel-stage.stage-2 {
+      background: var(--navy-50);
+      border-color: #C7D9F6;
+    }
+
+    .funnel-stage.stage-3 {
+      background: var(--emerald-100);
+      border-color: #A7F3D0;
+    }
+
+    .stage-label {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .stage-1 .stage-label { background: var(--red-600); color: var(--white); }
+    .stage-2 .stage-label { background: var(--navy-900); color: var(--white); }
+    .stage-3 .stage-label { background: var(--emerald-700); color: var(--white); }
+
+    .funnel-stage h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .funnel-stage p {
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+
+    .strategy-note {
+      background: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-left: 4px solid var(--gold-600);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #78350F;
+    }
+
+    .strategy-note strong {
+      color: #451A03;
+    }
+
+    /* Section Map Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+    }
+
+    .map-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 13.5px;
+    }
+
+    .map-table th {
+      background: var(--navy-950);
+      color: var(--white);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .map-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--slate-200);
+      color: var(--slate-700);
+      vertical-align: middle;
+    }
+
+    .map-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .map-table tr:nth-child(even) td {
+      background: var(--slate-50);
+    }
+
+    .pill-stage {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .pill-s1 { background: var(--red-100); color: var(--red-700); }
+    .pill-s2 { background: var(--navy-100); color: var(--navy-900); }
+    .pill-s3 { background: var(--emerald-100); color: var(--emerald-700); }
+
+    .cta-chip {
+      display: inline-block;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .cta-chip.red {
+      background: var(--red-600);
+    }
+
+    /* 10 Detailed Section Cards */
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .sec-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-card-head {
+      background: var(--slate-50);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 16px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .sec-head-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .sec-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--navy-900);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sec-num.red {
+      background: var(--red-600);
+    }
+
+    .sec-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--navy-950);
+      line-height: 1.3;
+    }
+
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .sec-card-body {
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .meta-group {
+      margin-bottom: 14px;
+    }
+
+    .meta-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .meta-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--slate-500);
+      margin-bottom: 5px;
+    }
+
+    .meta-text {
+      font-size: 14px;
+      color: var(--slate-700);
+    }
+
+    .copy-box {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: var(--slate-800);
+    }
+
+    .copy-h {
+      font-weight: 800;
+      color: var(--navy-950);
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      line-height: 1.35;
+    }
+
+    .copy-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .copy-list li {
+      padding-left: 16px;
+      position: relative;
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+
+    .copy-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--emerald-700);
+      font-weight: 800;
+    }
+
+    /* Mini Wireframe Visual Previews */
+    .wire-box {
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius-lg);
+      background: #FAFCFF;
+      padding: 14px;
+    }
+
+    .wire-caption {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy-800);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .wf-hero {
+      background: linear-gradient(135deg, var(--navy-950), var(--navy-900));
+      border-radius: 10px;
+      padding: 16px;
+      color: var(--white);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .wf-badge-gold {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      color: #FCD34D;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .wf-hero-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .wf-hero-sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+      margin-bottom: 10px;
+    }
+
+    .wf-btn-red {
+      display: inline-block;
+      background: var(--red-600);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .wf-btn-navy {
+      display: inline-block;
+      background: var(--navy-900);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .wf-img-placeholder {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 16px 10px;
+      text-align: center;
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+    }
+
+    .wf-3col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .wf-mini-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11.5px;
+      color: var(--slate-700);
+    }
+
+    .wf-mini-card strong {
+      display: block;
+      color: var(--navy-950);
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+
+    .wf-pass-wrap {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .wf-pass-card {
+      background: linear-gradient(135deg, var(--red-600), #9F1239);
+      color: var(--white);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .wf-pass-big {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .wf-2col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .wf-4steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .wf-step-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-top: 3px solid var(--navy-900);
+      border-radius: 8px;
+      padding: 10px 8px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    .wf-step-num {
+      font-weight: 800;
+      color: var(--red-600);
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    /* Interactive Program Tabs inside Section 07 Wireframe */
+    .prog-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .prog-tab-btn {
+      flex: 1;
+      border: 1px solid var(--slate-200);
+      background: var(--white);
+      color: var(--slate-700);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .prog-tab-btn.active {
+      background: var(--navy-900);
+      color: var(--white);
+      border-color: var(--navy-900);
+    }
+
+    .prog-panel {
+      display: none;
+    }
+
+    .prog-panel.active {
+      display: grid;
+      gap: 8px;
+    }
+
+    /* Interactive FAQ inside Section 09 Wireframe */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 10px 12px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy-950);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 12px 10px;
+      font-size: 11.5px;
+      color: var(--slate-600);
+      border-top: 1px solid var(--slate-100);
+      padding-top: 8px;
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    /* Mobile & Smart Form Section */
+    .mobile-form-grid {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 26px;
+      align-items: start;
+    }
+
+    .phone-frame {
+      background: var(--slate-900);
+      border-radius: 28px;
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      max-width: 330px;
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: var(--white);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .phone-top {
+      background: var(--navy-950);
+      color: var(--white);
+      padding: 14px;
+    }
+
+    .phone-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .phone-sticky-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px 12px;
+      background: var(--white);
+      border-top: 1px solid var(--slate-200);
+    }
+
+    .phone-bar-btn {
+      text-align: center;
+      padding: 9px 8px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .phone-bar-call {
+      background: var(--navy-100);
+      color: var(--navy-900);
+    }
+
+    .phone-bar-cta {
+      background: var(--red-600);
+      color: var(--white);
+    }
+
+    .form-fields-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .field-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .field-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy-950);
+      margin-bottom: 3px;
+    }
+
+    .field-desc {
+      font-size: 12.5px;
+      color: var(--slate-600);
+    }
+
+    /* Interactive Checklist */
+    .check-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .progress-pill {
+      background: var(--navy-100);
+      color: var(--navy-900);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .check-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .check-col {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .check-col h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy-950);
+      margin-bottom: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.12s ease;
+      font-size: 13.5px;
+      color: var(--slate-700);
+    }
+
+    .check-item:hover {
+      background: var(--white);
+    }
+
+    .check-item input {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--navy-900);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      text-decoration: line-through;
+      color: var(--slate-500);
+    }
+
+    /* Roadmap 3 Steps */
+    .roadmap-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .road-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--navy-900);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .road-card.accent {
+      border-top-color: var(--red-600);
+    }
+
+    .road-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--red-600);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .road-card h3 {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--navy-950);
+      margin-bottom: 6px;
+    }
+
+    .road-card p {
+      font-size: 13.5px;
+      color: var(--slate-600);
+    }
+
+    .doc-footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--slate-500);
+      padding-top: 12px;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .orient-grid,
+      .funnel-grid,
+      .sec-card-body,
+      .mobile-form-grid,
+      .check-grid,
+      .roadmap-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 14px 56px;
+      }
+      .doc-hero {
+        padding: 24px 18px;
+      }
+      .doc-title {
+        font-size: 22px;
+      }
+      .block-card {
+        padding: 20px 16px;
+      }
+      .block-title {
+        font-size: 18.5px;
+      }
+      .summary-grid,
+      .swatch-row,
+      .wf-hero,
+      .wf-3col,
+      .wf-pass-wrap,
+      .wf-2col,
+      .wf-4steps,
+      .form-fields-grid {
+        grid-template-columns: 1fr;
+      }
+      .sec-card-head {
+        padding: 14px 16px;
+      }
+      .sec-card-body {
+        padding: 16px;
+      }
+    }
+
+    /* Print A4 Styles */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 12mm 10mm;
+      }
+      body {
+        background: #FFFFFF !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-nav,
+      .btn-print {
+        display: none !important;
+      }
+      .container {
+        max-width: 100%;
+        padding: 0;
+      }
+      .block-card,
+      .sec-card,
+      .doc-hero {
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh điều hướng nhanh -->
+  <header class="top-nav">
+    <div class="top-nav-inner">
+      <a href="#tong-quan" class="brand-mark">
+        <div class="brand-k">K</div>
+        <div>
+          <div class="brand-text-main">KOMPA MASTERCLASS</div>
+          <div class="brand-text-sub">Phương án Landing Page</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Điều hướng mục">
+        <a href="#tong-quan">Tổng quan</a>
+        <a href="#luong-pheu">Luồng 3 chặng</a>
+        <a href="#chi-tiet-10-phan">10 Phần chi tiết</a>
+        <a href="#mobile-form">Điện thoại &amp; Form</a>
+        <a href="#chot-tu-lieu">Chốt tư liệu</a>
+        <a href="#lo-trinh">Lộ trình</a>
+      </nav>
+      <button type="button" class="btn-print" onclick="window.print()">In / Lưu PDF</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. MỞ ĐẦU TỔNG QUAN -->
+    <section id="tong-quan" class="doc-hero">
+      <div class="doc-kicker">Hồ sơ duyệt phương án thiết kế Landing Page</div>
+      <h1 class="doc-title">Chiến Dịch Học Bổng A30 &amp; Hệ Sinh Thái Chương Trình Đào Tạo KOMPA</h1>
+      <p class="doc-subtitle">
+        Phương án bố cục 10 phần tối ưu tỷ lệ đăng ký theo mô hình phễu 2 tầng: thu hút lượng lớn hồ sơ bằng <strong>Học bổng "Tiếng Anh Toàn Dân – Xóa Mù Từ Gốc"</strong>, sau đó dẫn dắt tự nhiên sang các chương trình chuyên sâu của <strong>KOMPA</strong>.
+      </p>
+      <div class="summary-grid">
+        <div class="summary-card">
+          <div class="summary-label">Mục tiêu số 1</div>
+          <div class="summary-value">Thu hồ sơ Học bổng A30 &amp; Phân luồng nhu cầu</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Quy mô thiết kế</div>
+          <div class="summary-value">10 Phần liên kết mạch lạc</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">2 Nhóm người học</div>
+          <div class="summary-value">Người lớn / DN &amp; Cấp 3 / Sinh viên</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">Hệ màu nhận diện</div>
+          <div class="summary-value">Xanh đậm – Đỏ – Trắng (Nhấn Vàng)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ĐỊNH HƯỚNG THƯƠNG HIỆU & MÀU SẮC -->
+    <section class="block-card">
+      <div class="block-head">
+        <div class="block-step">Phần 01 • Định hướng chung</div>
+        <h2 class="block-title">Tóm Tắt Mục Tiêu &amp; Ngôn Ngữ Thiết Kế KOMPA</h2>
+        <p class="block-desc">Thống nhất định vị hình ảnh trước khi lên bản thiết kế chi tiết để toàn bộ trang đồng bộ tinh thần giáo dục uy tín.</p>
+      </div>
+      <div class="orient-grid">
+        <div class="info-box">
+          <h3>Định hướng chiến lược &amp; Tham chiếu thị trường</h3>
+          <ul class="clean-list">
+            <li><strong>Vai trò trang đích:</strong> Đóng vai cổng tiếp nhận hồ sơ quỹ học bổng cộng đồng chính thống, xóa cảm giác quảng cáo bán khóa học ngay từ màn hình đầu tiên.</li>
+            <li><strong>Học hỏi mô hình thành công:</strong> Kế thừa cấu trúc tin cậy từ <em>Học bổng ACCESS</em> &amp; <em>IELTS Arena</em> (quỹ học bổng đứng đầu thu hút, đơn vị học thuật bảo trợ chất lượng phía sau).</li>
+            <li><strong>Điểm khác biệt của KOMPA:</strong> Đánh trúng nhu cầu đại chúng bằng cam kết dễ theo nhất thị trường: <strong>30 phút mỗi ngày cùng giáo viên nước ngoài</strong> với chi phí gần như bằng 0.</li>
+            <li><strong>Khả năng mở rộng tự nhiên:</strong> Sau khi tạo đủ niềm tin, giới thiệu 2 nhánh khóa học chuyên sâu của KOMPA để đón luôn người đã có nền tảng hoặc cần thi chứng chỉ gấp.</li>
+          </ul>
+        </div>
+        <div class="info-box">
+          <h3>Hệ màu nhận diện đề xuất (Đồng bộ KOMPA &amp; HDI)</h3>
+          <div class="swatch-row">
+            <div class="swatch-item">
+              <div class="swatch-dot" style="background: #143B7C;"></div>
+              <div>
+                <div class="swatch-name">Xanh Đậm (Navy)</div>
+                <div class="swatch-role">Nền uy tín, tiêu đề lớn</div>
+              </div>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-dot" style="background: #C8102E;"></div>
+              <div>
+                <div class="swatch-name">Đỏ Nổi Bật</div>
+                <div class="swatch-role">Nút đăng ký, mức 70–100%</div>
+              </div>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-dot" style="background: #FFFFFF;"></div>
+              <div>
+                <div class="swatch-name">Trắng Sạch Sẽ</div>
+                <div class="swatch-role">Nền đọc dễ chịu, thoáng mắt</div>
+              </div>
+            </div>
+            <div class="swatch-item">
+              <div class="swatch-dot" style="background: #D97706;"></div>
+              <div>
+                <div class="swatch-name">Vàng Bứt Phá</div>
+                <div class="swatch-role">Nhấn biểu tượng mũi tên K</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SƠ ĐỒ LUỒNG DẪN DẮT 3 CHẶNG -->
+    <section id="luong-pheu" class="block-card">
+      <div class="block-head">
+        <div class="block-step">Phần 02 • Tư duy sắp xếp bố cục</div>
+        <h2 class="block-title">Sơ Đồ Luồng Dẫn Dắt Người Xem Qua 3 Chặng</h2>
+        <p class="block-desc">Thứ tự 10 phần được tính toán theo tâm lý ra quyết định thực tế để vừa tối đa hóa đơn Học bổng A30, vừa mở ra cơ hội tư vấn khóa chuyên sâu.</p>
+      </div>
+      <div class="funnel-grid">
+        <div class="funnel-stage stage-1">
+          <span class="stage-label">Chặng 1 • Phần 01 → 05</span>
+          <h3>Thu Hút Diện Rộng Bằng Học Bổng A30</h3>
+          <p>Tập trung trọn vẹn vào giá trị nhân văn, mức tài trợ 70%–100%, quyền lợi 30 phút/ngày cùng giáo viên nước ngoài và quy trình xét duyệt minh bạch.</p>
+        </div>
+        <div class="funnel-stage stage-2">
+          <span class="stage-label">Chặng 2 • Phần 06 → 08</span>
+          <h3>Bảo Chứng Chất Lượng &amp; Giới Thiệu Hệ KOMPA</h3>
+          <p>KOMPA xuất hiện với vai trò đơn vị bảo trợ chuyên môn, từ đó mở ra lộ trình bứt phá cho 2 nhóm: Người lớn/Doanh nghiệp và Học sinh Cấp 3/Sinh viên.</p>
+        </div>
+        <div class="funnel-stage stage-3">
+          <span class="stage-label">Chặng 3 • Phần 09 → 10</span>
+          <h3>Gỡ Bỏ Băn Khoăn &amp; Điền Đơn Phân Loại</h3>
+          <p>Trả lời thẳng 5 câu hỏi lớn nhất về phí cam kết, lịch học, trình độ đầu vào rồi chốt hạ bằng biểu mẫu thông minh tự phân nhóm nhu cầu.</p>
+        </div>
+      </div>
+      <div class="strategy-note">
+        <strong>Nguyên tắc giữ tỷ lệ đăng ký cao:</strong> Không đẩy các khóa IELTS, APTIS, SAT hay Tiếng Anh Doanh nghiệp lên đầu trang. Đặt Học bổng A30 làm cửa đón khách giúp giảm tâm lý đề phòng và tăng lượng người nộp hồ sơ lên gấp nhiều lần.
+      </div>
+    </section>
+
+    <!-- BẢNG TỔNG QUAN 10 PHẦN -->
+    <section class="block-card">
+      <div class="block-head">
+        <div class="block-step">Phần 03 • Bản đồ cấu trúc trang</div>
+        <h2 class="block-title">Tổng Quan 10 Phần Từ Trên Xuống Dưới</h2>
+        <p class="block-desc">Nhãn nút bấm được rút gọn chuẩn 2–4 từ để hiển thị sắc nét, không bị gãy dòng trên màn hình điện thoại.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="map-table">
+          <thead>
+            <tr>
+              <th>Phần</th>
+              <th>Tên khối nội dung</th>
+              <th>Thuộc chặng</th>
+              <th>Mục tiêu tâm lý</th>
+              <th>Chữ trên nút bấm</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>01</strong></td>
+              <td><strong>Màn hình mở đầu Học bổng A30</strong></td>
+              <td><span class="pill-stage pill-s1">Chặng 1: A30</span></td>
+              <td>Giữ chân trong 5 giây đầu với tài trợ 70%–100% &amp; 30 phút/ngày</td>
+              <td><span class="cta-chip red">Nộp Hồ Sơ Ngay</span></td>
+            </tr>
+            <tr>
+              <td><strong>02</strong></td>
+              <td><strong>Thực trạng &amp; Rào cản mất gốc</strong></td>
+              <td><span class="pill-stage pill-s1">Chặng 1: A30</span></td>
+              <td>Đồng cảm nỗi lo học phí cao, bận rộn và mất gốc lâu năm</td>
+              <td><span class="cta-chip">Xem Điều Kiện Nhận</span></td>
+            </tr>
+            <tr>
+              <td><strong>03</strong></td>
+              <td><strong>Cơ chế A30 &amp; Quyền lợi Unlimited Pass</strong></td>
+              <td><span class="pill-stage pill-s1">Chặng 1: A30</span></td>
+              <td>Cụ thể hóa giá trị học bổng, lịch học linh hoạt &amp; cam kết đầu ra</td>
+              <td><span class="cta-chip red">Nhận Suất Tài Trợ</span></td>
+            </tr>
+            <tr>
+              <td><strong>04</strong></td>
+              <td><strong>Đối tượng &amp; Tiêu chí xét duyệt</strong></td>
+              <td><span class="pill-stage pill-s1">Chặng 1: A30</span></td>
+              <td>Tạo tính công bằng xã hội, kích thích nộp hồ sơ sớm</td>
+              <td><span class="cta-chip">Đăng Ký Xét Duyệt</span></td>
+            </tr>
+            <tr>
+              <td><strong>05</strong></td>
+              <td><strong>Quy trình xét duyệt 4 bước</strong></td>
+              <td><span class="pill-stage pill-s1">Chặng 1: A30</span></td>
+              <td>Xóa tâm lý ngại thủ tục giấy tờ rườm rà</td>
+              <td><span class="cta-chip">Điền Đơn Online</span></td>
+            </tr>
+            <tr>
+              <td><strong>06</strong></td>
+              <td><strong>Đơn vị bảo trợ chuyên môn KOMPA</strong></td>
+              <td><span class="pill-stage pill-s2">Cầu nối uy tín</span></td>
+              <td>Bảo chứng chất lượng dạy học bằng khung CEFR &amp; phương pháp chuẩn</td>
+              <td><span class="cta-chip">Tìm Hiểu KOMPA</span></td>
+            </tr>
+            <tr>
+              <td><strong>07</strong></td>
+              <td><strong>Hệ chương trình chuyên sâu KOMPA</strong></td>
+              <td><span class="pill-stage pill-s2">Chặng 2: KOMPA</span></td>
+              <td>Phân tách rõ lộ trình Người lớn/DN &amp; Cấp 3/Sinh viên</td>
+              <td><span class="cta-chip red">Tư Vấn Lộ Trình</span></td>
+            </tr>
+            <tr>
+              <td><strong>08</strong></td>
+              <td><strong>Hệ thống đo lường &amp; Kết quả thực tế</strong></td>
+              <td><span class="pill-stage pill-s2">Chặng 2: KOMPA</span></td>
+              <td>Chứng minh hiệu quả bằng thi thử trực tuyến &amp; câu chuyện học viên</td>
+              <td><span class="cta-chip">Đăng Ký Kiểm Tra</span></td>
+            </tr>
+            <tr>
+              <td><strong>09</strong></td>
+              <td><strong>Câu hỏi thường gặp (Hỏi đáp thu gọn)</strong></td>
+              <td><span class="pill-stage pill-s3">Chặng 3: Chốt đơn</span></td>
+              <td>Gỡ bỏ e ngại về phí cam kết, mất gốc &amp; lịch đổi ca học</td>
+              <td><span class="cta-chip">Hỏi Ban Tổ Chức</span></td>
+            </tr>
+            <tr>
+              <td><strong>10</strong></td>
+              <td><strong>Cổng nộp hồ sơ &amp; Định hướng lộ trình</strong></td>
+              <td><span class="pill-stage pill-s3">Chặng 3: Chốt đơn</span></td>
+              <td>Thu hồ sơ cuối trang + tự động phân loại tệp khách hàng</td>
+              <td><span class="cta-chip red">Gửi Hồ Sơ Ngay</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. CHI TIẾT 10 PHẦN KÈM PHÁC THẢO BỐ CỤC -->
+    <section id="chi-tiet-10-phan" style="margin-bottom: 24px;">
+      <div class="block-head" style="padding: 0 4px;">
+        <div class="block-step">Phần 04 • Bản mô tả trực quan từng khối</div>
+        <h2 class="block-title">Chi Tiết Nội Dung &amp; Phác Thảo Bố Cục 10 Phần</h2>
+        <p class="block-desc">Mỗi khối trình bày rõ mục đích thuyết phục, bản nháp chữ dự kiến và mô phỏng khung bố cục để anh chị duyệt nhanh.</p>
+      </div>
+
+      <div class="section-stack">
+
+        <!-- SECTION 01 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">01</div>
+              <h3 class="sec-name">Màn Hình Mở Đầu — Chiến Dịch Học Bổng A30</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s1">Chặng 1: Học bổng A30</span>
+              <span class="cta-chip red">Nộp Hồ Sơ Ngay</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Giữ chân người xem trong 5 giây đầu tiên, khẳng định đây là quỹ học bổng cộng đồng tài trợ thực tế và kêu gọi nộp đơn ngay trên màn hình mở đầu.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">HỌC BỔNG TIẾNG ANH TOÀN DÂN – XÓA MÙ TỪ GỐC</div>
+                  <p><strong>30 phút mỗi ngày – Xóa bỏ rào cản tiếng Anh, kết nối tương lai.</strong> Tài trợ <strong>70% – 100% học phí</strong> học trực tuyến cùng giáo viên nước ngoài cho Học sinh, Sinh viên và Người đi làm mất gốc trên toàn quốc.</p>
+                  <ul class="copy-list">
+                    <li>Tài trợ 70% – 100% học phí từ quỹ doanh nghiệp đồng hành</li>
+                    <li>30 phút/ngày cùng giáo viên nước ngoài (Unlimited Pass)</li>
+                    <li>Tự chọn ca học trực tuyến linh hoạt theo lịch cá nhân</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>2 cột trên máy tính</span>
+              </div>
+              <div class="wf-hero">
+                <div>
+                  <div class="wf-badge-gold">Học bổng A30 • Bảo trợ bởi KOMPA</div>
+                  <div class="wf-hero-title">TIẾNG ANH TOÀN DÂN – XÓA MÙ TỪ GỐC</div>
+                  <div class="wf-hero-sub">Tài trợ 70% – 100% học phí • Học 30 phút/ngày cùng giáo viên nước ngoài</div>
+                  <span class="wf-btn-red">Nộp Hồ Sơ Ngay</span>
+                </div>
+                <div class="wf-img-placeholder">
+                  <strong>Ảnh thực tế lớp học trực tuyến</strong><br>
+                  Giáo viên nước ngoài tương tác cùng học viên đa lứa tuổi + 3 huy hiệu quyền lợi bên dưới
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 02 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">02</div>
+              <h3 class="sec-name">Thực Trạng &amp; Rào Cản "Mất Gốc Lâu Năm"</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s1">Chặng 1: Học bổng A30</span>
+              <span class="cta-chip">Xem Điều Kiện Nhận</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Chạm đúng nỗi trăn trở chung của cả học sinh, sinh viên lẫn người đi làm để họ thấy chương trình sinh ra cho đúng hoàn cảnh của mình.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Đừng Để Rào Cản Tiếng Anh Và Học Phí Đắt Đỏ Kìm Hãm Cơ Hội Của Bạn</div>
+                  <ul class="copy-list">
+                    <li><strong>Học sinh, Sinh viên:</strong> Hổng kiến thức gốc nhiều năm, áp lực chuẩn đầu ra và thi cử nhưng không biết bắt đầu từ đâu.</li>
+                    <li><strong>Người đi làm, Lao động:</strong> Giỏi tay nghề nhưng kẹt ở khâu giao tiếp với sếp, đối tác nước ngoài, lỡ nhiều cơ hội tăng thu nhập.</li>
+                    <li><strong>Rào cản chung:</strong> Lịch bận rộn khó theo lớp cố định; học phí trung tâm hàng chục triệu vượt quá khả năng chi trả.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Lưới 3 thẻ ngang</span>
+              </div>
+              <div class="wf-3col">
+                <div class="wf-mini-card">
+                  <strong>Học sinh &amp; Sinh viên</strong>
+                  Hổng gốc lâu năm, ngợp kiến thức, lo chuẩn đầu ra.
+                </div>
+                <div class="wf-mini-card">
+                  <strong>Người đi làm</strong>
+                  Giỏi chuyên môn nhưng ngại nói, lỡ cơ hội thăng tiến.
+                </div>
+                <div class="wf-mini-card">
+                  <strong>Rào cản chi phí</strong>
+                  Khóa trung tâm đắt đỏ, lịch học cứng khó theo đuổi.
+                </div>
+              </div>
+              <div style="margin-top: 10px; text-align: center;">
+                <span class="wf-btn-navy">Xem Điều Kiện Nhận</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 03 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">03</div>
+              <h3 class="sec-name">Cơ Chế Học Bổng A30 &amp; Đặc Quyền Unlimited Pass</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s1">Chặng 1: Học bổng A30</span>
+              <span class="cta-chip red">Nhận Suất Tài Trợ</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Biến thông điệp nhân văn thành 3 quyền lợi cụ thể, minh bạch cơ chế phí cam kết chuyên cần để người học tin tưởng tuyệt đối.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Đặc Quyền Dành Riêng Cho Ứng Viên Trúng Tuyển Học Bổng A30</div>
+                  <ul class="copy-list">
+                    <li><strong>Tài trợ 70% – 100% học phí:</strong> Quỹ doanh nghiệp và đối tác đồng hành hỗ trợ gần như toàn bộ chi phí (chỉ đóng phí cam kết nhỏ hoặc 0đ tùy diện tài trợ).</li>
+                    <li><strong>Thẻ Unlimited Pass:</strong> Học trực tuyến cùng giáo viên nước ngoài 30 phút/ngày xuyên suốt trong tuần, tự chọn ca học linh hoạt.</li>
+                    <li><strong>Cam kết đầu ra chuẩn hóa (3 tháng):</strong> Vượt qua bài kiểm tra phát âm cơ bản và tự tin giao tiếp chủ đề đời sống hàng ngày.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Thẻ Pass nổi bật + 3 quyền lợi</span>
+              </div>
+              <div class="wf-pass-wrap">
+                <div class="wf-pass-card">
+                  <div style="font-size: 10.5px; opacity: 0.9; font-weight: 700;">UNLIMITED PASS A30</div>
+                  <div class="wf-pass-big">70% – 100%</div>
+                  <div style="font-size: 11px; opacity: 0.92;">Tài trợ học phí • 30 phút/ngày cùng GV nước ngoài</div>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 6px;">
+                  <div class="wf-mini-card"><strong>1. Chi phí gần bằng 0</strong>Quỹ doanh nghiệp tài trợ trực tiếp</div>
+                  <div class="wf-mini-card"><strong>2. Tự chọn ca học linh hoạt</strong>Học online xuyên suốt các ngày</div>
+                  <div class="wf-mini-card"><strong>3. Đầu ra đo lường chuẩn</strong>Kiểm tra phát âm &amp; giao tiếp thực tế</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 04 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">04</div>
+              <h3 class="sec-name">Đối Tượng Thụ Hưởng &amp; Tiêu Chí Xét Duyệt Công Bằng</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s1">Chặng 1: Học bổng A30</span>
+              <span class="cta-chip">Đăng Ký Xét Duyệt</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Khẳng định tính nghiêm túc, công bằng xã hội của quỹ học bổng; lọc đúng người có quyết tâm học thật và thúc đẩy nộp hồ sơ sớm.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Ai Được Ưu Tiên Xét Cấp Học Bổng "Tiếng Anh Toàn Dân"?</div>
+                  <ul class="copy-list">
+                    <li><strong>Đối tượng mục tiêu:</strong> Học sinh, sinh viên có hoàn cảnh khó khăn hoặc mất gốc nặng; người đi làm, lao động phổ thông mất gốc lâu năm.</li>
+                    <li><strong>Tiêu chí xét duyệt:</strong> Có đơn đăng ký nêu rõ hoàn cảnh, mục tiêu học tập và cam kết tham gia đủ 30 phút/ngày.</li>
+                    <li><strong>Điểm cộng ưu tiên:</strong> Hồ sơ đăng ký sớm hoặc có xác nhận từ Đoàn Thanh niên, tổ chức cộng đồng địa phương.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Bảng đối chiếu 2 cột</span>
+              </div>
+              <div class="wf-2col">
+                <div class="wf-mini-card" style="border-top: 3px solid var(--navy-900);">
+                  <strong>Nhóm đối tượng thụ hưởng</strong>
+                  • Học sinh, Sinh viên mất gốc / khó khăn<br>
+                  • Người đi làm, lao động chưa đủ điều kiện học trung tâm
+                </div>
+                <div class="wf-mini-card" style="border-top: 3px solid var(--red-600);">
+                  <strong>Tiêu chí &amp; Quyền ưu tiên</strong>
+                  • Cam kết chuyên cần 30 phút/ngày<br>
+                  • Ưu tiên nộp sớm hoặc có xác nhận Đoàn / địa phương
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 05 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">05</div>
+              <h3 class="sec-name">Quy Trình Xét Duyệt &amp; Nhập Học 4 Bước Đơn Giản</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s1">Chặng 1: Học bổng A30</span>
+              <span class="cta-chip">Điền Đơn Online</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Xóa tâm lý e ngại thủ tục xin học bổng phức tạp, cho ứng viên thấy lộ trình từ lúc điền đơn đến lúc vào lớp cực kỳ nhanh gọn.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">4 Bước Đơn Giản Để Nhận Suất Tài Trợ Học Bổng A30</div>
+                  <ul class="copy-list">
+                    <li><strong>Bước 1:</strong> Điền đơn đăng ký trực tuyến trong 60 giây.</li>
+                    <li><strong>Bước 2:</strong> Ban tổ chức sàng lọc hồ sơ &amp; gửi bài kiểm tra trình độ miễn phí.</li>
+                    <li><strong>Bước 3:</strong> Nhận thông báo mức tài trợ (70% – 100%) qua Zalo/Email.</li>
+                    <li><strong>Bước 4:</strong> Chọn ca học 30 phút/ngày phù hợp và bắt đầu học ngay.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Thanh tiến trình 4 bước</span>
+              </div>
+              <div class="wf-4steps">
+                <div class="wf-step-item"><div class="wf-step-num">01</div>Điền đơn trực tuyến</div>
+                <div class="wf-step-item"><div class="wf-step-num">02</div>Xét duyệt &amp; Test nền</div>
+                <div class="wf-step-item"><div class="wf-step-num">03</div>Nhận mức tài trợ</div>
+                <div class="wf-step-item"><div class="wf-step-num">04</div>Chọn ca &amp; Vào lớp</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 06 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num">06</div>
+              <h3 class="sec-name">Đơn Vị Bảo Trợ Học Thuật — Về KOMPA MasterClass</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s2">Cầu nối uy tín</span>
+              <span class="cta-chip">Tìm Hiểu KOMPA</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Khối bản lề giải đáp câu hỏi "Học bổng giá rẻ liệu chất lượng dạy có tốt không?" bằng triết lý đào tạo chuẩn xác, đội ngũ chuyên gia và khung CEFR của KOMPA.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Bảo Trợ Chuyên Môn Bởi KOMPA — "Chiếc La Bàn" Định Hướng Năng Lực Quốc Tế</div>
+                  <p>Lấy cảm hứng từ <strong>Compa</strong> (sự chính xác) và <strong>Compass</strong> (la bàn dẫn lối), KOMPA thiết kế lộ trình cá nhân hóa theo khung châu Âu <strong>CEFR (A1 – C1)</strong> với 3 phương pháp thực chiến:</p>
+                  <ul class="copy-list">
+                    <li><strong>SCL:</strong> Lấy người học làm trung tâm, chủ động tương tác tối đa.</li>
+                    <li><strong>CLT:</strong> Giao tiếp tình huống thực tế đời sống &amp; công sở.</li>
+                    <li><strong>PPP:</strong> Truyền tải – Thực hành – Vận dụng ngay sau buổi học.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Tháp lộ trình CEFR + 3 trụ cột</span>
+              </div>
+              <div class="wf-3col" style="margin-bottom: 8px;">
+                <div class="wf-mini-card" style="background: var(--navy-50);"><strong>Sự Chính Xác</strong>Lộ trình cá nhân hóa, bỏ kiến thức thừa</div>
+                <div class="wf-mini-card" style="background: var(--navy-50);"><strong>Sự Bứt Phá</strong>Tập trung tốc độ &amp; kết quả thực chiến</div>
+                <div class="wf-mini-card" style="background: var(--navy-50);"><strong>Chuyên Gia</strong>Giảng viên giàu kinh nghiệm quốc tế</div>
+              </div>
+              <div class="wf-mini-card" style="text-align: center; background: var(--white);">
+                <strong>Khung chuẩn hóa CEFR:</strong> A1 (Nền tảng) → A2 → B1 → B2 → C1 (Thành thạo) • SCL – CLT – PPP
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 07 (INTERACTIVE TABS) -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num">07</div>
+              <h3 class="sec-name">Hệ Chương Trình Chuyên Sâu KOMPA (Theo 2 Nhóm Đối Tượng)</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s2">Chặng 2: Hệ KOMPA</span>
+              <span class="cta-chip red">Tư Vấn Lộ Trình</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Giới thiệu mượt mà các chương trình chủ lực của KOMPA như lộ trình vươn tầm sau giai đoạn xóa mất gốc (hoặc dành cho người cần học thẳng chứng chỉ, công việc).</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Hệ Sinh Thái Đào Tạo KOMPA — Lộ Trình Chuyên Biệt Cho Từng Mục Tiêu</div>
+                  <ul class="copy-list">
+                    <li><strong>Nhánh Người lớn &amp; Doanh nghiệp:</strong> Tiếng Anh Giao Tiếp Thực Chiến (công sở, thuyết trình, đàm phán) &amp; Tiếng Anh Doanh Nghiệp (lớp riêng theo ngành, báo cáo định kỳ, cam kết đầu ra).</li>
+                    <li><strong>Nhánh Cấp 3 &amp; Sinh viên:</strong> Luyện thi <strong>IELTS</strong> tinh gọn (5.5 – 7.0+), Luyện thi <strong>APTIS ESOL</strong> cấp tốc Live Online (chứng chỉ Hội đồng Anh giá trị vĩnh viễn) &amp; Luyện thi <strong>SAT</strong> xét tuyển đại học top đầu.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Bản xem thử tương tác (Bấm đổi Tab)</span>
+                <span>2 Nhánh tách bạch</span>
+              </div>
+              <div class="prog-tabs" role="tablist">
+                <button type="button" class="prog-tab-btn active" onclick="switchProgramTab('adults', this)">Người lớn &amp; Doanh nghiệp</button>
+                <button type="button" class="prog-tab-btn" onclick="switchProgramTab('students', this)">Cấp 3 &amp; Sinh viên</button>
+              </div>
+              <div id="tab-adults" class="prog-panel active">
+                <div class="wf-mini-card" style="border-left: 3px solid var(--navy-900);">
+                  <strong>Tiếng Anh Giao Tiếp Thực Chiến (Professional English)</strong>
+                  Phản xạ nghe nói đời sống &amp; công sở, thuyết trình, đàm phán áp dụng ngay vào công việc.
+                </div>
+                <div class="wf-mini-card" style="border-left: 3px solid var(--navy-900);">
+                  <strong>Tiếng Anh Doanh Nghiệp (Đào tạo In-house B2B)</strong>
+                  Thiết kế riêng theo đặc thù ngành, khung giờ linh hoạt, báo cáo chuyên cần &amp; cam kết đầu ra.
+                </div>
+              </div>
+              <div id="tab-students" class="prog-panel">
+                <div class="wf-mini-card" style="border-left: 3px solid var(--red-600);">
+                  <strong>Luyện Thi IELTS Tinh Gọn (5.5 – 7.0+)</strong>
+                  Chiến thuật sắc bén theo khung CEFR, tăng band nhanh phục vụ tuyển thẳng &amp; du học.
+                </div>
+                <div class="wf-mini-card" style="border-left: 3px solid var(--red-600);">
+                  <strong>Luyện Thi APTIS ESOL Cấp Tốc (B1 Express / B2 Pro)</strong>
+                  Học trực tuyến 100% cùng giảng viên, chứng chỉ Hội đồng Anh giá trị vĩnh viễn.
+                </div>
+                <div class="wf-mini-card" style="border-left: 3px solid var(--red-600);">
+                  <strong>Luyện Thi SAT Bứt Phá</strong>
+                  Đòn bẩy điểm số xét tuyển đại học top đầu trong nước và săn học bổng quốc tế.
+                </div>
+              </div>
+              <div style="margin-top: 10px; text-align: right;">
+                <span class="wf-btn-red">Tư Vấn Lộ Trình</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 08 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num">08</div>
+              <h3 class="sec-name">Hệ Thống Đo Lường Độc Quyền &amp; Kết Quả Thực Tế</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s2">Chặng 2: Niềm tin</span>
+              <span class="cta-chip">Đăng Ký Kiểm Tra</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Củng cố niềm tin cuối cùng bằng công cụ thi thử trực tuyến độc quyền và hình ảnh, câu chuyện thật của học viên đã tiến bộ.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Đo Lường Tiến Bộ Minh Bạch — Tự Tin Giao Tiếp &amp; Đạt Chuẩn Đầu Ra</div>
+                  <p>Mọi học viên tham gia Học bổng A30 và các khóa KOMPA đều được đánh giá năng lực đầu vào – giữa kỳ – đầu ra trên hệ thống thi thử trực tuyến độc quyền, kết hợp chia sẻ trải nghiệm thực tế từ học viên cũ.</p>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo bố cục hiển thị</span>
+                <span>Ảnh hệ thống + Thẻ học viên</span>
+              </div>
+              <div class="wf-2col">
+                <div class="wf-mini-card" style="background: var(--navy-50); text-align: center;">
+                  <strong>Ảnh màn hình hệ thống thi thử</strong>
+                  Hiển thị bài kiểm tra phát âm &amp; bảng điểm tiến bộ từng tháng
+                </div>
+                <div class="wf-mini-card">
+                  <strong>3 Thẻ câu chuyện học viên</strong>
+                  Ảnh thật + Chia sẻ ngắn trước và sau khi hoàn thành lộ trình (cần tư liệu thật)
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 09 (INTERACTIVE FAQ) -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num" style="background: var(--emerald-700);">09</div>
+              <h3 class="sec-name">Giải Đáp Thắc Mắc Thường Gặp (Hỏi Đáp Thu Gọn)</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s3">Chặng 3: Chốt đơn</span>
+              <span class="cta-chip">Hỏi Ban Tổ Chức</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Chủ động tháo gỡ 5 băn khoăn phổ biến nhất trước khi người học quyết định điền đơn, giúp giảm tải câu hỏi lặp lại cho đội ngũ tư vấn.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Gợi ý hiển thị</div>
+                <p class="meta-text">Dạng danh sách bấm mở gọn gàng giúp trang không bị dài trên điện thoại. Anh chị có thể bấm thử vào từng câu bên phải để xem cách hoạt động.</p>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Bản xem thử tương tác (Bấm để mở câu trả lời)</span>
+                <span>5 câu trọng tâm</span>
+              </div>
+              <div class="faq-list">
+                <div class="faq-item open">
+                  <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                    <span>1. Mất gốc hoàn toàn học 30 phút/ngày với GV nước ngoài có hiểu không?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-a">Hoàn toàn được. Ứng viên được xếp lớp đúng trình độ xóa mù từ phát âm cơ bản và có hệ thống bổ trợ dễ tiếp thu.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                    <span>2. Phí cam kết chuyên cần là gì và dùng để làm gì?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-a">Là khoản phí rất nhỏ (hoặc 0đ tùy diện tài trợ) nhằm đảm bảo suất học bổng từ quỹ doanh nghiệp trao đúng người học nghiêm túc.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                    <span>3. Lịch làm việc thay đổi liên tục có bị mất buổi học không?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-a">Không. Quyền lợi Unlimited Pass cho phép học viên tự chọn khung giờ 30 phút linh hoạt theo lịch cá nhân mỗi ngày.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                    <span>4. Không có xác nhận của Đoàn Thanh niên có nộp đơn được không?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-a">Được. Mọi hồ sơ nêu rõ mục tiêu và cam kết 30 phút/ngày đều được xét duyệt công bằng; giấy xác nhận là điểm cộng ưu tiên.</div>
+                </div>
+                <div class="faq-item">
+                  <button type="button" class="faq-q" onclick="toggleFaq(this)">
+                    <span>5. Tôi muốn học thẳng IELTS, APTIS, SAT hoặc Doanh nghiệp thì đăng ký ở đâu?</span>
+                    <span>+</span>
+                  </button>
+                  <div class="faq-a">Chỉ cần chọn đúng chương trình quan tâm trong biểu mẫu bên dưới, cố vấn học thuật KOMPA sẽ liên hệ kiểm tra và xếp lộ trình riêng.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SECTION 10 -->
+        <article class="sec-card">
+          <div class="sec-card-head">
+            <div class="sec-head-left">
+              <div class="sec-num red">10</div>
+              <h3 class="sec-name">Cổng Nộp Hồ Sơ Học Bổng A30 &amp; Định Hướng Lộ Trình</h3>
+            </div>
+            <div class="sec-head-right">
+              <span class="pill-stage pill-s3">Chặng 3: Chốt đơn</span>
+              <span class="cta-chip red">Gửi Hồ Sơ Ngay</span>
+            </div>
+          </div>
+          <div class="sec-card-body">
+            <div>
+              <div class="meta-group">
+                <div class="meta-label">Mục đích thuyết phục</div>
+                <p class="meta-text">Chốt hạ lượt đăng ký ở cuối trang bằng biểu mẫu gọn trong 60 giây, đồng thời phân loại tự động người xin học bổng và khách quan tâm khóa chuyên sâu.</p>
+              </div>
+              <div class="meta-group">
+                <div class="meta-label">Nội dung chữ dự kiến (Bản nháp)</div>
+                <div class="copy-box">
+                  <div class="copy-h">Nộp Hồ Sơ Xét Duyệt Học Bổng A30 Ngay Hôm Nay</div>
+                  <p>Ưu tiên xét duyệt hồ sơ đăng ký sớm trong đợt. Điền thông tin trong 60 giây để Ban tổ chức liên hệ hướng dẫn xét duyệt và gửi bài kiểm tra trình độ miễn phí.</p>
+                </div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <div class="wire-caption">
+                <span>Phác thảo khung biểu mẫu cuối trang</span>
+                <span>Tự động đẩy về Google Sheets</span>
+              </div>
+              <div style="background: var(--navy-950); border-radius: 10px; padding: 14px; color: var(--white);">
+                <div style="background: var(--white); color: var(--slate-800); border-radius: 8px; padding: 12px; font-size: 11.5px; display: grid; gap: 7px;">
+                  <div style="border: 1px solid var(--slate-200); padding: 7px 10px; border-radius: 6px; color: var(--slate-500);">Họ và tên ứng viên • Số điện thoại (Zalo)</div>
+                  <div style="border: 1px solid var(--slate-200); padding: 7px 10px; border-radius: 6px; color: var(--slate-500);">Đối tượng: Cấp 3 / Sinh viên / Người đi làm / Doanh nghiệp</div>
+                  <div style="border: 1px solid var(--slate-200); padding: 7px 10px; border-radius: 6px; color: var(--slate-500);">Nhu cầu: Học bổng A30 | Giao tiếp - DN | IELTS - APTIS - SAT</div>
+                  <div style="font-size: 11px; color: var(--navy-900); font-weight: 600;">☑ Tôi cam kết dành tối thiểu 30 phút/ngày nếu trúng tuyển</div>
+                  <div style="background: var(--red-600); color: var(--white); text-align: center; font-weight: 700; padding: 8px; border-radius: 6px;">Gửi Hồ Sơ Ngay</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- 4. TRẢI NGHIỆM ĐIỆN THOẠI & BIỂU MẪU PHÂN LOẠI -->
+    <section id="mobile-form" class="block-card">
+      <div class="block-head">
+        <div class="block-step">Phần 05 • Trải nghiệm thực tế khi chạy quảng cáo</div>
+        <h2 class="block-title">Hiển Thị Trên Điện Thoại &amp; Biểu Mẫu Phân Loại Tự Động</h2>
+        <p class="block-desc">Hơn 80% ứng viên truy cập từ điện thoại. Giao diện được tối ưu đọc lướt dọc, nút bấm ngắn không gãy chữ và luôn có thanh đăng ký bám đáy màn hình.</p>
+      </div>
+      <div class="mobile-form-grid">
+        <div class="phone-frame">
+          <div class="phone-screen">
+            <div class="phone-top">
+              <div style="font-size: 10px; color: #FCD34D; font-weight: 700; text-transform: uppercase;">Học bổng A30 • KOMPA</div>
+              <div style="font-size: 15px; font-weight: 800; line-height: 1.3; margin: 5px 0;">Tiếng Anh Toàn Dân – Xóa Mù Từ Gốc</div>
+              <div style="font-size: 11.5px; opacity: 0.88;">Tài trợ 70%–100% học phí • 30 phút/ngày cùng GV nước ngoài</div>
+            </div>
+            <div class="phone-body">
+              <div style="background: var(--red-100); color: var(--red-700); padding: 9px 10px; border-radius: 8px; font-weight: 700;">
+                Thẻ Unlimited Pass: Tự chọn ca học mỗi ngày
+              </div>
+              <div style="background: var(--slate-50); border: 1px solid var(--slate-200); padding: 9px 10px; border-radius: 8px; color: var(--slate-700);">
+                <strong>Hệ chương trình KOMPA:</strong><br>
+                • Người lớn: Giao tiếp &amp; Doanh nghiệp<br>
+                • Cấp 3 / SV: IELTS, APTIS, SAT
+              </div>
+              <div style="font-size: 11px; color: var(--slate-500); text-align: center;">
+                Thanh dưới đáy luôn cố định khi cuộn trang ↓
+              </div>
+            </div>
+            <div class="phone-sticky-bar">
+              <div class="phone-bar-btn phone-bar-call">Gọi Tư Vấn</div>
+              <div class="phone-bar-btn phone-bar-cta">Nộp Hồ Sơ</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 16px; font-weight: 800; color: var(--navy-950); margin-bottom: 6px;">6 Trường Thông Tin Giúp Đội Tuyển Sinh Phân Loại Ngay Từ Đầu</h3>
+          <p style="font-size: 14px; color: var(--slate-600);">Toàn bộ dữ liệu khi người học bấm gửi sẽ đổ tự động về bảng Google Sheets và gửi thông báo về Email/Zalo trong vài giây để không bỏ sót hồ sơ.</p>
+          <div class="form-fields-grid">
+            <div class="field-card">
+              <div class="field-title">1. Họ tên &amp; Số điện thoại (Zalo)</div>
+              <div class="field-desc">Thông tin liên hệ trực tiếp để gửi lịch kiểm tra trình độ và kết quả xét duyệt.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-title">2. Nhóm đối tượng</div>
+              <div class="field-desc">Chọn nhanh: Học sinh Cấp 3 / Sinh viên / Người đi làm / Đại diện Doanh nghiệp.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-title">3. Chương trình quan tâm</div>
+              <div class="field-desc">Tách riêng: Học bổng A30 | Giao tiếp &amp; Doanh nghiệp | IELTS, APTIS, SAT.</div>
+            </div>
+            <div class="field-card">
+              <div class="field-title">4. Hoàn cảnh &amp; Mục tiêu ngắn</div>
+              <div class="field-desc">1–2 câu tóm tắt mục tiêu để Ban tổ chức ưu tiên xét mức tài trợ phù hợp.</div>
+            </div>
+            <div class="field-card full">
+              <div class="field-title">5. Xác nhận cam kết chuyên cần 30 phút/ngày &amp; Điểm cộng ưu tiên</div>
+              <div class="field-desc">Ô tích cam kết chuyên cần giúp lọc ứng viên nghiêm túc ngay từ vòng đăng ký, kèm tùy chọn ghi chú nếu có xác nhận từ Đoàn Thanh niên hoặc tổ chức địa phương.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BẢNG CHỐT NỘI DUNG & TƯ LIỆU -->
+    <section id="chot-tu-lieu" class="block-card">
+      <div class="check-header">
+        <div>
+          <div class="block-step">Phần 06 • Chuẩn bị trước khi thiết kế</div>
+          <h2 class="block-title">Bảng Chốt Thông Tin &amp; Tư Liệu Phía KOMPA Cần Xác Nhận</h2>
+          <p class="block-desc">Anh chị có thể tích trực tiếp các mục đã thống nhất ngay trên trang này trong buổi họp duyệt phương án.</p>
+        </div>
+        <div id="check-progress" class="progress-pill">Đã xác nhận: 0 / 10 mục</div>
+      </div>
+
+      <div class="check-grid">
+        <div class="check-col">
+          <h3>1. Nội dung cần chốt (5 mục)</h3>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Số lượng suất học bổng &amp; hạn nộp đơn</strong> đợt này (để hiển thị thông báo ưu tiên nộp sớm).</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Cách thể hiện phí cam kết chuyên cần:</strong> ghi con số cụ thể hay giữ diễn đạt linh hoạt theo diện tài trợ?</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Thời lượng tiêu chuẩn suất A30:</strong> chốt cố định 3 tháng hay chia theo từng chặng?</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Đơn vị đồng hành bảo trợ:</strong> có hiển thị logo HDI Education Group / HDI English / Language Link Academic không?</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Ưu đãi khóa chuyên sâu:</strong> các khóa IELTS, APTIS, SAT, Doanh nghiệp có chính sách hỗ trợ riêng khi đăng ký trên trang này không?</span></label>
+        </div>
+
+        <div class="check-col">
+          <h3>2. Tư liệu cần cung cấp (5 mục)</h3>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Logo KOMPA gốc</strong> (file thiết kế nét cao hoặc PNG nền trong suốt).</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Hình ảnh thực tế lớp học trực tuyến</strong> &amp; chân dung 2–3 giảng viên tiêu biểu (nếu có).</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Ảnh chụp màn hình hệ thống thi thử trực tuyến</strong> để đưa vào phần cam kết đầu ra.</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Câu chuyện / phản hồi học viên thật</strong> (chứng chỉ, cảm nhận) để tăng độ tin cậy.</span></label>
+          <label class="check-item"><input type="checkbox" onchange="updateChecklist(this)"><span><strong>Số Hotline, link Zalo OA/cá nhân &amp; Email/Google Sheets</strong> nhận dữ liệu hồ sơ đăng ký.</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LỘ TRÌNH TIẾP THEO -->
+    <section id="lo-trinh" class="block-card">
+      <div class="block-head">
+        <div class="block-step">Phần 07 • Các bước phối hợp</div>
+        <h2 class="block-title">Lộ Trình Triển Khai Ngay Sau Khi Duyệt Phương Án</h2>
+      </div>
+      <div class="roadmap-grid">
+        <div class="road-card accent">
+          <div class="road-num">Bước 01</div>
+          <h3>Duyệt Khung &amp; Nhận Tư Liệu</h3>
+          <p>Thống nhất cấu trúc 10 phần trên bản phương án này và hoàn tất các mục thông tin, hình ảnh ở Bảng chốt tư liệu.</p>
+        </div>
+        <div class="road-card">
+          <div class="road-num">Bước 02</div>
+          <h3>Thiết Kế Giao Diện Mẫu</h3>
+          <p>Lên giao diện hoàn chỉnh chuẩn nhận diện Xanh Navy – Đỏ – Trắng cho cả màn hình máy tính và điện thoại gửi anh chị duyệt.</p>
+        </div>
+        <div class="road-card">
+          <div class="road-num">Bước 03</div>
+          <h3>Dựng Trang &amp; Kết Nối Dữ Liệu</h3>
+          <p>Hoàn thiện trang thực tế, gắn biểu mẫu đổ dữ liệu về Google Sheets, nút gọi/Zalo, mã đo lường quảng cáo và bàn giao.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="doc-footer">
+      Tài liệu Phương Án Thiết Kế Landing Page — Dự án KOMPA (Học bổng A30 &amp; Hệ Chương Trình Đào Tạo).
+    </footer>
+
+  </main>
+
+  <script>
+    function switchProgramTab(tabId, btn) {
+      document.querySelectorAll('.prog-tab-btn').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      document.querySelectorAll('.prog-panel').forEach(function (el) {
+        el.classList.remove('active');
+      });
+      btn.classList.add('active');
+      var target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+    }
+
+    function toggleFaq(btn) {
+      var item = btn.closest('.faq-item');
+      if (item) {
+        item.classList.toggle('open');
+      }
+    }
+
+    function updateChecklist(checkbox) {
+      var label = checkbox.closest('.check-item');
+      if (label) {
+        label.classList.toggle('checked', checkbox.checked);
+      }
+      var all = document.querySelectorAll('#chot-tu-lieu input[type="checkbox"]');
+      var checked = document.querySelectorAll('#chot-tu-lieu input[type="checkbox"]:checked');
+      var pill = document.getElementById('check-progress');
+      if (pill) {
+        pill.textContent = 'Đã xác nhận: ' + checked.length + ' / ' + all.length + ' mục';
+      }
+    }
+  </script>
+</body>
+</html>
